@@ -22,7 +22,7 @@ ifeq ($(CONFIG_LD_IS_LLD), y)
 # 尝试使用 -z max-page-size=0x10000 或 -z common-page-size=0x10000
 LDFLAGS_vmlinux		+= -pie -z max-page-size=0x10000 -z common-page-size=0x10000
 else
-LDFLAGS_vmlinux		+= -shared -Bsymbolic -z notext \
+LDFLAGS_vmlinux		+= -pie -Bsymbolic -z notext \
 			$(call ld-option, --no-apply-dynamic-relocs)
 endif
 endif
