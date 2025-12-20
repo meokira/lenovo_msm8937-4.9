@@ -23,7 +23,7 @@ ifeq ($(CONFIG_LD_IS_LLD), y)
 LDFLAGS_vmlinux		+= -shared -Bsymbolic \
 			$(call ld-option, --no-apply-dynamic-relocs)
 else
-LDFLAGS_vmlinux		+= -shared -Bsymbolic \
+LDFLAGS_vmlinux		+= -pie -Bsymbolic \
 			$(call ld-option, --no-apply-dynamic-relocs)
 endif
 endif
