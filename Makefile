@@ -1096,10 +1096,10 @@ ARCH_POSTLINK := $(wildcard $(srctree)/arch/$(SRCARCH)/Makefile.postlink)
 
 # Final link of vmlinux with optional arch pass after final link
 	cmd_link-vmlinux =                                                 \
-	    $(CONFIG_SHELL) $< \
-	    $(if $(filter arm64,$(ARCH)),$(CROSS_COMPILE)ld,$(LD)) \
-	    $(LDFLAGS) $(LDFLAGS_vmlinux) ;       \
-	    $(if $(ARCH_POSTLINK), $(MAKE) -f $(ARCH_POSTLINK) $@, true)
+		$(CONFIG_SHELL) $< \
+		$(if $(filter arm64,$(ARCH)),$(CROSS_COMPILE)ld,$(LD)) \
+		$(LDFLAGS) $(LDFLAGS_vmlinux) ;       \
+		$(if $(ARCH_POSTLINK), $(MAKE) -f $(ARCH_POSTLINK) $@, true)
 
 vmlinux: scripts/link-vmlinux.sh vmlinux_prereq $(vmlinux-deps) FORCE
 	+$(call if_changed,link-vmlinux)
