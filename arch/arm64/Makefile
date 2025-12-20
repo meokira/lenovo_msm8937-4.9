@@ -19,11 +19,10 @@ ifeq ($(CONFIG_RELOCATABLE), y)
 # for relative relocs, since this leads to better Image compression
 # with the relocation offsets always being zero.
 ifeq ($(CONFIG_LD_IS_LLD), y)
-# LLD doesn't support -pie and -shared together
-LDFLAGS_vmlinux += -shared -Bsymbolic -z notext
+LDFLAGS_vmlinux		+= -shared -Bsymbolic -z notext
 else
-LDFLAGS_vmlinux += -shared -Bsymbolic -z notext
-				$(call ld-option, --no-apply-dynamic-relocs)
+LDFLAGS_vmlinux		+= -shared -Bsymbolic -z notext \
+			$(call ld-option, --no-apply-dynamic-relocs)
 endif
 endif
 
