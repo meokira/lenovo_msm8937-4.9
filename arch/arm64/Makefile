@@ -20,10 +20,9 @@ ifeq ($(CONFIG_RELOCATABLE), y)
 # with the relocation offsets always being zero.
 ifeq ($(CONFIG_LD_IS_LLD), y)
 # LLD doesn't support -pie and -shared together
-LDFLAGS_vmlinux		+= -shared -Bsymbolic \
-			$(call ld-option, --no-apply-dynamic-relocs)
+LDFLAGS_vmlinux		+= -shared -Bsymbolic
 else
-LDFLAGS_vmlinux		+= -pie -Bsymbolic \
+LDFLAGS_vmlinux		+= -pie -shared -Bsymbolic \
 			$(call ld-option, --no-apply-dynamic-relocs)
 endif
 endif
