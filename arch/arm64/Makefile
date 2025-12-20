@@ -9,6 +9,10 @@
 # for more details.
 #
 # Copyright (C) 1995-2001 by Russell King
+ifeq ($(ARCH),arm64)
+# 强制使用 GNU ld 而不是 LLD
+LD := $(CROSS_COMPILE)ld
+endif
 
 LDFLAGS_vmlinux	:=--no-undefined -X
 CPPFLAGS_vmlinux.lds = -DTEXT_OFFSET=$(TEXT_OFFSET)
