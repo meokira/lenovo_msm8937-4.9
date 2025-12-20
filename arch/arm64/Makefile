@@ -18,11 +18,11 @@ ifeq ($(CONFIG_RELOCATABLE), y)
 # Pass --no-apply-dynamic-relocs to restore pre-binutils-2.27 behaviour
 # for relative relocs, since this leads to better Image compression
 # with the relocation offsets always being zero.
-ifeq ($(CONFIG_LD_IS_LLD), n)
+ifeq ($(CONFIG_LD_IS_LLD), y)
 # 尝试使用 -z max-page-size=0x10000 或 -z common-page-size=0x10000
 LDFLAGS_vmlinux		+= -pie -z max-page-size=0x10000 -z common-page-size=0x10000
 else
-LDFLAGS_vmlinux		+= -pie -shared -Bsymbolic -z notext \
+LDFLAGS_vmlinux		+= -shared -Bsymbolic -z notext \
 			$(call ld-option, --no-apply-dynamic-relocs)
 endif
 endif
