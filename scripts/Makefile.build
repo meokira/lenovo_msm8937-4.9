@@ -498,7 +498,7 @@ ifdef CONFIG_THIN_ARCHIVES
   cmd_make_empty_builtin = rm -f $@; $(AR) rcSTP$(KBUILD_ARFLAGS)
   quiet_cmd_link_o_target = AR      $@
 else
-  cmd_make_builtin = $(LD) -maarch64linux $(KBUILD_LDFLAGS) $(ld_flags) -r -o
+  cmd_make_builtin = $(LD) -maarch64linux $(ld_flags) -r -o
   cmd_make_empty_builtin = rm -f $@; $(AR) rcs$(KBUILD_ARFLAGS)
   quiet_cmd_link_o_target = LD      $@
 endif
