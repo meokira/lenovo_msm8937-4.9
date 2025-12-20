@@ -18,12 +18,12 @@ ifeq ($(CONFIG_RELOCATABLE), y)
 # Pass --no-apply-dynamic-relocs to restore pre-binutils-2.27 behaviour
 # for relative relocs, since this leads to better Image compression
 # with the relocation offsets always being zero.
-ifeq ($(CONFIG_LD_IS_LLD), y)
-LDFLAGS_vmlinux		+= -shared -Bsymbolic -z notext
-else
-LDFLAGS_vmlinux		+= -shared -Bsymbolic -z notext \
-			$(call ld-option, --no-apply-dynamic-relocs)
-endif
+cmd_link-vmlinux =                                                 \
+	$(CONFIG_SHELL) $< $(LD) $(LDFLAGS) \
+	$(if $(CONFIG_LD_IS_LLD), \
+		$(filter-out -pie,$(LDFLAGS_vmlinux)), \
+		$(LDFLAGS_vmlinux)) ; \
+	$(if $(ARCH_POSTLINK), $(MAKE) -f $(ARCH_POSTLINK) $@, true)
 endif
 
 ifeq ($(CONFIG_ARM64_ERRATUM_843419),y)
